@@ -20,7 +20,7 @@ python ~/.gemini/skills/literature-ingestion/scripts/fetch_and_convert.py --inpu
 ```
 
 This skill automatically:
-- Retrieves PDFs via a 6-tier fallback cascade (OA APIs -> Proxies -> LibGen -> Sci-Hub).
+- Retrieves PDFs via a 4-tier fallback cascade (Semantic Scholar -> Unpaywall -> PMC -> Publisher/Proxy; lawful sources only).
 - Converts them to Markdown and JSON via `opendataloader-pdf`.
 - Saves output to `00.RawData/Literature/`.
 

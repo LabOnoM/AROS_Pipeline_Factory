@@ -72,7 +72,24 @@ Use `visualize-data` with `fireworks-tech-graph` engine. Save to `figures/graphi
 Extract data, generate figures, write full `.md`, run Pandoc pipeline, verify PDF, set State Header.
 
 ## AGENT B — Reviewer Agent
-12-dimension scoring (max 120). Dimension 8 = **Citation Integrity** (verify ALL citations grounded + retraction-watcher).
+12-dimension scoring, each dimension 0-10 (max 120). Agent B scores every dimension with the rule below and writes one line of evidence per dimension; a dimension with no evidence line scores 0, so scores are comparable across rounds and reviewers.
+
+| # | Dimension | Scoring rule (0-10) |
+|---|---|---|
+| 1 | Novelty & Significance | 10 = the gap and the advance over cited prior work are stated and supported; deduct for unstated gap or overclaimed novelty. |
+| 2 | Research Question & Hypotheses | 10 = question, hypotheses and estimand are explicit, specific and carried through to the conclusions; deduct for each that drifts. |
+| 3 | Study Design & Methods | 10 = design, population, exposure/outcome and analysis plan are fully specified and fit the question; deduct for each unjustified or missing choice. |
+| 4 | Data Quality & Provenance | 10 = every dataset has a named source, version and cleaning step traceable in `DATA_AUDIT.md`; deduct for each untraceable dataset or unexplained exclusion. |
+| 5 | Results Completeness | 10 = every planned analysis is reported, including null and sensitivity results, with effect sizes and uncertainty; deduct for each omitted or selectively reported result. |
+| 6 | Figures & Tables | 10 = each is self-contained (axes, units, legend), matches the text and the data, and is referenced in order; deduct for each mismatch or unreadable item. |
+| 7 | Statistical Validity & Claim-Result Consistency | 10 = tests and assumptions suit the data, multiplicity is handled, and every number and claim in the text equals the output; deduct for each wrong test or mismatched number. |
+| 8 | Citation Integrity | 10 = every citation exists, is grounded by a `GROUNDING CHECK` (GROUNDED) and passes retraction-watcher; any `[UNGROUNDED]` or retracted reference caps the score at 6. |
+| 9 | Discussion & Limitations | 10 = conclusions follow from the results, alternatives and limitations are stated, and no causal or clinical overreach; deduct for each unsupported conclusion. |
+| 10 | Writing Clarity & Structure | 10 = structure follows the target journal's format, text is concise, consistent and free of grammar and terminology errors; deduct per recurring defect class. |
+| 11 | Ethics, Reporting Guideline & Disclosure | 10 = the applicable reporting guideline (e.g. STROBE-MR, CONSORT, PRISMA) checklist is complete, and ethics approval or exemption, consent, funding, conflicts and AI-use disclosure are stated; any missing item scores below 10. |
+| 12 | Reproducibility & Data/Code Availability | 10 = data and code availability statements are present, seeds, versions and parameters are recorded, and an independent party could rerun the analysis from the stated artifacts; any missing item scores below 10. |
+
+Dimensions 11 and 12 are compliance gates: they are scored 10 only when nothing is missing, which is why the pass rule requires them at 10/10.
 
 Output each round as `## Round N` in `<manuscript_root>/REVIEW_LOG.md` with scores, `[UNGROUNDED]` flags, revision instructions.
 

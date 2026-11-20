@@ -1,6 +1,6 @@
 ---
 name: literature-ingestion
-description: Centralized shared skill for retrieving academic PDFs via a tiered cascade (OA APIs -> Institutional Proxies -> LibGen -> Sci-Hub) and batch converting them to Markdown using opendataloader-pdf in hybrid mode.
+description: Centralized shared skill for retrieving academic PDFs via a tiered cascade (Semantic Scholar -> Unpaywall -> PubMed Central -> Publisher/Institutional Proxy) and batch converting them to Markdown using opendataloader-pdf in hybrid mode.
 license: MIT
 cpcp_asset: true
 ---
@@ -9,20 +9,18 @@ cpcp_asset: true
 
 - The user or a workflow needs to ingest academic papers based on a list of DOIs, PMIDs, or free-text reference lists.
 - A workflow (e.g., `/wiki-ingest`) encounters PDF files that need to be parsed into Markdown for the LLM-Wiki.
-- You need to download literature while respecting the AROS fallback cascade (Open Access APIs first, then shadow libraries).
+- You need to download literature while respecting the AROS fallback cascade (Open Access APIs first, then the publisher page; lawful sources only. Papers that no tier retrieves are listed in `failed_downloads.json` for manual retrieval).
 
 > [!WARNING]
 > **DEPRECATION NOTICE**: This skill supersedes and replaces the global `research-paper-downloader` skill within the AROS Pipeline Factory. Agents MUST use `literature-ingestion` instead of `research-paper-downloader` to ensure SAMS/CPCP compliance and automatic Markdown conversion.
 
 ## Key Features
 
-- **6-Tier Retrieval Cascade**:
+- **4-Tier Retrieval Cascade (lawful sources only)**:
   1. Semantic Scholar (Open Access)
   2. Unpaywall (Open Access)
   3. PubMed Central (Open Access)
   4. Publisher Landing Page (with optional Institutional Proxy injection)
-  5. LibGen / Anna's Archive (Shadow Library Fallback)
-  6. Sci-Hub (Shadow Library Fallback)
 - **Full Performance Parsing**: Uses `opendataloader-pdf` in hybrid mode to extract text, tables, formula LaTeX, and generate image descriptions using SmolVLM.
 - **Dual-Format Output (Markdown + JSON)**: Enforces simultaneous output of Markdown for LLM efficiency and JSON for structural validation.
 - **Batch Processing**: Converts all PDFs efficiently in a single JVM pass.
@@ -38,7 +36,6 @@ cpcp_asset: true
 
 - Python `>= 3.10`
 - `requests >= 2.28`
-- `beautifulsoup4 >= 4.12`
 - `opendataloader-pdf[hybrid] >= 0.2` (Requires Java 11+)
 
 ## Example Usage

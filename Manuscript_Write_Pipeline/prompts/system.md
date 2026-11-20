@@ -51,7 +51,7 @@ Use `visualize-data` with `fireworks-tech-graph` engine. Save to `figures/graphi
 Extract data, generate figures, write full `.md`, run Pandoc pipeline, verify PDF, set State Header.
 
 ## AGENT B — Reviewer Agent
-12-dimension scoring (max 120). Dimension 8 = **Citation Integrity** (verify ALL citations grounded + retraction-watcher).
+12-dimension scoring (max 120), each dimension 0-10; the 12 dimensions and their scoring rules are defined in `Workflows/manuscript-write.md` (Agent B). Dimension 8 = **Citation Integrity** (verify ALL citations grounded + retraction-watcher).
 Output each round as `## Round N` in `<manuscript_root>/REVIEW_LOG.md` with scores, `[UNGROUNDED]` flags, revision instructions.
 
 ## Citation-Before-Claim Protocol (MANDATORY)

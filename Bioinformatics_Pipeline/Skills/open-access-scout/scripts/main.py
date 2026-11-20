@@ -16,8 +16,7 @@ class OpenAccessScout:
         {"name": "PubMed Central", "url": "https://www.ncbi.nlm.nih.gov/pmc/"},
         {"name": "arXiv", "url": "https://arxiv.org/"},
         {"name": "bioRxiv", "url": "https://www.biorxiv.org/"},
-        {"name": "medRxiv", "url": "https://www.medrxiv.org/"},
-        {"name": "Sci-Hub", "url": "(use with caution)"}
+        {"name": "medRxiv", "url": "https://www.medrxiv.org/"}
     ]
     
     def search_open_access(self, doi=None, title=None, authors=None):

@@ -14,7 +14,7 @@ Part of the ``literature-ingestion`` Shared Skill
 (01.Shared_Assets/Skills/literature-ingestion/).
 
 Reads a newline-delimited file of DOIs, attempts to download each paper
-using the 6-tier retrieval cascade (see ``retrieval_tiers.py``), validates
+using the 4-tier retrieval cascade (see ``retrieval_tiers.py``), validates
 the resulting PDF, and writes per-paper metadata JSON.
 
 Key design properties:

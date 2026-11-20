@@ -13,13 +13,11 @@ retrieval_tiers.py — Tiered PDF Retrieval Cascade
 Part of the ``literature-ingestion`` Shared Skill
 (01.Shared_Assets/Skills/literature-ingestion/).
 
-Implements a 6-tier fallback cascade for downloading academic PDFs:
+Implements a 4-tier fallback cascade for downloading academic PDFs:
   T1  Semantic Scholar  — Open Access API (fastest, cleanest)
   T2  Unpaywall         — Broadest OA coverage
   T3  PubMed Central    — Biomedical focus (BioC/PMC)
   T4  Publisher Proxy   — DOI redirect + optional institutional proxy
-  T5  LibGen / Anna's   — Shadow library DOM scraping (fragile)
-  T6  Sci-Hub           — Last resort, highest risk of bot-blocks
 
 Each tier function returns a tuple:
     (success: bool, content: bytes | None, source_label: str)
@@ -38,7 +36,6 @@ Cross-Platform: Pure Python, no OS-specific calls.
 
 import time
 import requests
-from bs4 import BeautifulSoup
 
 
 # ---------------------------------------------------------------------------
@@ -148,73 +145,12 @@ def fetch_publisher_proxy(
 
 
 # ---------------------------------------------------------------------------
-# Tier 5: LibGen / Anna's Archive (DOM scraping)
-# ---------------------------------------------------------------------------
-def fetch_libgen(doi: str, config: dict) -> tuple[bool, bytes | None, str]:
-    """Attempt to download the PDF from LibGen mirrors."""
-    mirrors = config.get("libgen_mirrors", [])
-    for mirror in mirrors:
-        try:
-            search_url = f"{mirror}/scimag/?q={doi}"
-            resp = requests.get(search_url, timeout=config["timeout_seconds"])
-            if resp.status_code == 200:
-                soup = BeautifulSoup(resp.text, "html.parser")
-                links = soup.find_all("a")
-                for link in links:
-                    href = link.get("href")
-                    if href and ("get.php" in href or href.endswith(".pdf")):
-                        if href.startswith("/"):
-                            href = f"{mirror}{href}"
-                        pdf_resp = requests.get(
-                            href, timeout=config["timeout_seconds"]
-                        )
-                        if pdf_resp.status_code == 200 and validate_pdf(
-                            pdf_resp.content
-                        ):
-                            return True, pdf_resp.content, "LibGen"
-        except Exception:
-            continue
-    return False, None, ""
-
-
-# ---------------------------------------------------------------------------
-# Tier 6: Sci-Hub (DOM scraping — last resort)
-# ---------------------------------------------------------------------------
-def fetch_scihub(doi: str, config: dict) -> tuple[bool, bytes | None, str]:
-    """Attempt to download the PDF from Sci-Hub mirrors."""
-    mirrors = config.get("sci_hub_mirrors", [])
-    for mirror in mirrors:
-        try:
-            url = f"{mirror}/{doi}"
-            resp = requests.get(url, timeout=config["timeout_seconds"])
-            if resp.status_code == 200:
-                soup = BeautifulSoup(resp.text, "html.parser")
-                pdf_iframe = soup.find("iframe", {"id": "pdf"})
-                if pdf_iframe and pdf_iframe.get("src"):
-                    pdf_url = pdf_iframe["src"]
-                    if pdf_url.startswith("//"):
-                        pdf_url = f"https:{pdf_url}"
-                    elif pdf_url.startswith("/"):
-                        pdf_url = f"{mirror}{pdf_url}"
-                    pdf_resp = requests.get(
-                        pdf_url, timeout=config["timeout_seconds"]
-                    )
-                    if pdf_resp.status_code == 200 and validate_pdf(
-                        pdf_resp.content
-                    ):
-                        return True, pdf_resp.content, "Sci-Hub"
-        except Exception:
-            continue
-    return False, None, ""
-
-
-# ---------------------------------------------------------------------------
 # Public API — cascade entry point
 # ---------------------------------------------------------------------------
 def download_pdf_tiered(
     doi: str, config: dict
 ) -> tuple[bool, bytes | None, str]:
-    """Iterate through all 6 retrieval tiers and return the first success.
+    """Iterate through all 4 retrieval tiers and return the first success.
 
     Returns:
         (success, pdf_bytes, source_label)
@@ -224,8 +160,6 @@ def download_pdf_tiered(
         fetch_unpaywall,
         fetch_pmc,
         fetch_publisher_proxy,
-        fetch_libgen,
-        fetch_scihub,
     ]
 
     for tier_func in tiers:
