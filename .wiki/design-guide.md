@@ -1,12 +1,13 @@
 # LabOnoM Design Guide (pinned)
 
 AROS Pipeline Factory (pipeline UIs and HTML outputs) follows the **LabOnoM Design Guide**, the one design system for everything Nexitia and LabOnoM
-ship: private repository `LabOnoM/design` (clone `~/GitHub/design`), version **2026.10.0**, pinned by
+ship: private repository `LabOnoM/design` (clone `~/GitHub/design`), version **2026.12.0**, pinned by
 `DESIGN_VERSION` at the repository root and verified by `scripts/design-pin-check.sh`.
 
 - `DESIGN.md` at the root is the pinned family file "AROS Deep Space". Never edit it here; propose the
   change in the guide (its `PROCESS.md`).
 - Profile: the family file itself is this product's profile (web and AROS surfaces).
+- Components & Icons: `COMPONENTS.md` (`C23`, status-fill button bans and shared chrome) and `ICONS.md` (`C24`–`C25`, Tier 1 Split-Channel 64×64 product marks and Tier 2 Lucide 14/16/20/24 hierarchy).
 - Words come from the guide's `GLOSSARY.md` (English and Japanese); states from `STATES.md`; the measured
   checks this repository keeps green are in `CONFORMANCE.md`.
 - Process: the `ux-foundations` skill's P1 brief before any change a person sees, P2 and P3 audits in both

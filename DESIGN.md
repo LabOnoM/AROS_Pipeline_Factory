@@ -1,5 +1,5 @@
 ---
-version: 2026.10.0
+version: 2026.12.0
 name: AROS Deep Space
 description: >
   Unified visual identity for the AROS product family (AROS core dashboards,
@@ -376,8 +376,9 @@ Platform bindings — how these tokens reach each stack:
   they are the family's voice.
 - Do state honestly when data is illustrative vs measured (Federation
   principle P5 — family-wide).
-- Do run `design-md lint` (WCAG + token validation) on this file in CI and
-  `design-md diff` on changes.
+- Do run `design-md lint` (WCAG + token validation) on this file in the local
+  check script before every merge, and `design-md diff` on changes (LabOnoM uses
+  no GitHub Actions).
 
 **Don't**
 
